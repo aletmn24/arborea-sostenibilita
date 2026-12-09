@@ -1,0 +1,186 @@
+/* Applica il calcolo delle dimensioni a tutti gli elementi:
+   larghezza e altezza comprendono anche padding e bordi */
+* {
+  box-sizing: border-box;
+}
+
+/* Impostazioni generali del testo e dello sfondo della pagina */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  color: #233348;
+  line-height: 1.6;
+}
+
+/* Centra il contenuto e limita la larghezza per facilitare la lettura */
+.contenitore {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Stile dell'intestazione: sfondo blu, testo bianco e spaziatura interna */
+.testata {
+  padding: 30px 0;
+  background-color: #123d73;
+  color: #ffffff;
+}
+
+/* Riduce lo spazio sopra il titolo principale dell'intestazione */
+.testata h1 {
+  margin-top: 0;
+}
+
+/* Dispone le voci del menu una accanto all'altra e permette
+   loro di andare a capo quando lo spazio non è sufficiente */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Rende i collegamenti del menu chiari sullo sfondo blu */
+nav a {
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Sottolinea i link del menu quando il puntatore passa sopra di essi */
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Evidenzia i collegamenti quando vengono raggiunti da tastiera */
+a:focus-visible {
+  outline: 3px solid #f2c94c;
+  outline-offset: 4px;
+}
+
+/* Usa un contorno scuro sui link con sfondo chiaro */
+main a:focus-visible,
+.salta-contenuto:focus-visible {
+  outline-color: #233348;
+}
+
+/* Mostra il link "Vai al contenuto" quando viene raggiunto da tastiera */
+.salta-contenuto {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  z-index: 1000;
+  padding: 10px 14px;
+  background-color: #ffffff;
+  color: #123d73;
+}
+
+.salta-contenuto:focus-visible {
+  top: 10px;
+}
+
+/* Separa le sezioni e crea spazio attorno ai contenuti */
+section {
+  padding: 40px 0;
+  border-bottom: 1px solid #dddddd;
+}
+
+/* Usa il blu per rendere titoli e sottotitoli coerenti con l'intestazione */
+h2,
+h3 {
+  color: #123d73;
+}
+
+/* Organizza le schede su tre colonne di uguale larghezza */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Distingue visivamente ogni scheda con sfondo chiaro,
+   spazio interno e angoli arrotondati */
+.scheda {
+  padding: 20px;
+  background-color: #eaf4fc;
+  border-radius: 10px;
+}
+
+/* Aggiunge spazio tra i dati numerici dell'elenco */
+.elenco-dati li {
+  margin-bottom: 10px;
+}
+
+/* Evidenzia i numeri per renderli facili da individuare */
+.elenco-dati strong {
+  color: #123d73;
+}
+
+/* Riduce la dimensione della nota sotto gli indicatori */
+.nota {
+  font-size: 0.9rem;
+}
+
+/* Stile del link al report: il collegamento appare come un pulsante */
+.pulsante {
+  display: inline-block;
+  padding: 12px 22px;
+  background-color: #123d73;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+/* Cambia il colore del pulsante al passaggio del puntatore */
+.pulsante:hover {
+  background-color: #0b2c52;
+}
+
+/* Dispone i collegamenti ai report su una o più righe */
+.collegamenti-report {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Centra la figura e limita la larghezza dell'immagine */
+.immagine-sostenibilita {
+  max-width: 600px;
+  margin: 2rem auto;
+}
+
+/* Adatta l'immagine alla larghezza disponibile mantenendo le proporzioni */
+.immagine-sostenibilita img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Centra la didascalia sotto l'immagine */
+.immagine-sostenibilita figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Stile del piè di pagina, coordinato con l'intestazione */
+footer {
+  padding: 20px 0;
+  background-color: #123d73;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* Su schermi piccoli, impila le schede in una colonna
+   e dispone verticalmente le voci del menu */
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
